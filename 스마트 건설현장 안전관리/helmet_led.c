@@ -75,11 +75,12 @@ int main(int argc, char **argv)
     pinMode(BLUE, OUTPUT);
     color(0, 0, 0);
 
-    /* poll and fgets must see the same bytes; the camera sends one line at a time. */
+    /* Keep stdin unbuffered so poll sees every newline-delimited command. */
     setvbuf(stdin, NULL, _IONBF, 0);
     struct pollfd input = {.fd = STDIN_FILENO, .events = POLLIN};
     char command[32];
     pid_t playback = 0;
+    int warning_pending = 0;
     while (!stopping) {
         if (playback > 0) {
             int status;
@@ -91,6 +92,10 @@ int main(int argc, char **argv)
             } else if (finished < 0 && errno != EINTR) {
                 playback = 0;
             }
+        }
+        if (warning_pending && playback == 0) {
+            warning_pending = 0;
+            playback = play_warning(device, argv[2]);
         }
 
         int ready = poll(&input, 1, playback > 0 ? 250 : -1);
@@ -105,8 +110,12 @@ int main(int argc, char **argv)
 
         switch (command[0]) {
         case 'A':
-            if (device && playback == 0)
-                playback = play_warning(device, argv[2]);
+            if (device) {
+                if (playback == 0)
+                    playback = play_warning(device, argv[2]);
+                else
+                    warning_pending = 1;
+            }
             break;
         case 'R': color(1, 0, 0); break;
         case 'G': color(0, 1, 0); break;

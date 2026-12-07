@@ -9,7 +9,6 @@ from helmet_camera import ALARM_SECONDS
 
 PROGRAM = Path(__file__).resolve().with_name("allaccess")
 REARM_SECONDS = 1.0
-SUCCESS_SECONDS = 2.0
 MAX_FRAME_GAP = 2.0
 EVENTS = {
     "READY", "OPEN NFC", "OPEN KEYPAD", "CLOSED", "DENIED NFC",
@@ -59,10 +58,10 @@ class AccessFlow:
         self.door_open = None
         self.nfc = None
         self.pending = 0
-        self.candidate = None
-        self.candidate_since = None
+        self.worn_since = None
+        self.check_since = None
+        self.missing_since = None
         self.last_frame_at = None
-        self.green_until = 0.0
         self.needs_clear = False
         self.clear_since = None
         self.red_reported = False
@@ -72,9 +71,6 @@ class AccessFlow:
             self.door_open = False
             log("출입 제어 준비")
         elif event in ("OPEN NFC", "OPEN KEYPAD") and self.door_open is False:
-            if self.pending == 0:
-                self.candidate = None
-                self.red_reported = False
             self.pending += 1
             self.door_open = True
             method = "NFC" if event.endswith("NFC") else "키패드"
@@ -93,44 +89,52 @@ class AccessFlow:
 
     def observe(self, worn, missing, now, log):
         if self.last_frame_at is None or now - self.last_frame_at > MAX_FRAME_GAP:
-            self.candidate = self.clear_since = None
+            self.worn_since = self.missing_since = self.clear_since = None
+            self.check_since = None
             self.red_reported = False
         self.last_frame_at = now
 
-        observed = "R" if missing else "G" if worn else "O"
         if self.needs_clear:
-            if observed != "O":
+            if worn or missing:
                 self.clear_since = None
             elif self.clear_since is None:
                 self.clear_since = now
             elif now - self.clear_since >= REARM_SECONDS:
                 self.needs_clear = False
 
-        if now < self.green_until:
-            return "G"
-        if self.door_open is None or not self.pending or self.needs_clear:
-            self.candidate = None
-            return "O"
-
-        if observed != self.candidate:
-            self.candidate = observed
-            self.candidate_since = now
-            self.red_reported = False
-        if now - self.candidate_since < ALARM_SECONDS:
-            return "O"
-
-        if observed == "R":
+        if missing:
+            self.worn_since = None
+            self.check_since = None
+            if self.missing_since is None:
+                self.missing_since = now
+            if now - self.missing_since < ALARM_SECONDS:
+                return "O"
             if not self.red_reported:
-                log(f"안전모 미착용 · 확인 대기 {self.pending}건 유지", "danger")
+                log("안전모 미착용 경고", "danger")
                 self.red_reported = True
-        elif observed == "G":
-            self.pending -= 1
-            self.green_until = now + SUCCESS_SECONDS
-            self.needs_clear = True
-            self.clear_since = None
-            self.candidate = None
-            log(f"안전모 확인 완료 · 확인 대기 {self.pending}건", "good")
-        return observed
+            return "R"
+
+        self.missing_since = None
+        self.red_reported = False
+        if not worn:
+            self.worn_since = None
+            self.check_since = None
+            return "O"
+
+        if self.worn_since is None:
+            self.worn_since = now
+
+        if self.door_open is not None and self.pending and not self.needs_clear:
+            if self.check_since is None:
+                self.check_since = now
+            if now - self.check_since >= ALARM_SECONDS:
+                self.pending -= 1
+                self.needs_clear = True
+                self.clear_since = None
+                self.check_since = None
+                log(f"안전모 확인 완료 · 확인 대기 {self.pending}건", "good")
+
+        return "G" if now - self.worn_since >= ALARM_SECONDS else "O"
 
     def status(self):
         return dict(door_open=self.door_open, pending=self.pending, nfc=self.nfc)

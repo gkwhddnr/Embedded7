@@ -80,6 +80,8 @@ def run(on_frame=None, stop=None, *, preview=False, led_policy=None, speaker_dev
             camera.start()
             candidate = start = previous_frame = None
             previous_state = "O"
+            confirmed_missing = 0
+            count_candidate = count_since = None
 
             while stop is None or not stop.is_set():
                 frame = camera.capture_array()
@@ -88,6 +90,7 @@ def run(on_frame=None, stop=None, *, preview=False, led_policy=None, speaker_dev
                 gap = None if previous_frame is None else now - previous_frame
                 if gap is not None and gap > MAX_FRAME_GAP:
                     candidate = start = None
+                    count_candidate = count_since = None
                 previous_frame = now
 
                 detected = [names[int(box.cls[0])] for box in result.boxes]
@@ -96,11 +99,22 @@ def run(on_frame=None, stop=None, *, preview=False, led_policy=None, speaker_dev
                 if led_policy is not None:
                     state = led_policy(worn, missing, now)
                 else:
-                    current = "R" if missing else "B" if worn else None
+                    current = "R" if missing else "G" if worn else None
                     if current != candidate:
                         candidate, start = current, now
                     state = current if current and now - start >= ALARM_SECONDS else "O"
-                send(state, warn=state == "R" and previous_state != "R")
+                if missing != count_candidate:
+                    count_candidate, count_since = missing, now
+
+                warn = False
+                if state == "R":
+                    if previous_state != "R":
+                        confirmed_missing = missing
+                        warn = True
+                    elif now - count_since >= ALARM_SECONDS:
+                        warn = missing > confirmed_missing
+                        confirmed_missing = missing
+                send(state, warn=warn)
                 previous_state = state
 
                 annotated = result.plot()
