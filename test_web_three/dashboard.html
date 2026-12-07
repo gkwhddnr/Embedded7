@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작업장 안전 모니터링 시스템</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f4f7; color: #162236;
+    font: 16px/1.5 system-ui, "Noto Sans KR", sans-serif; }
+  header { background: #202b39; color: white; padding: 22px clamp(16px, 4vw, 52px);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(20px, 3vw, 32px); }
+  h2 { font-size: 21px; margin-bottom: 14px; }
+  .health { color: #d9e1eb; font-weight: 650; }
+  .health.good { color: #7cf2a6; }
+  main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 18px; padding: 22px clamp(12px, 2vw, 30px); max-width: 1700px; margin: auto; }
+  aside { display: grid; gap: 16px; align-content: start; }
+  section { align-self: start; background: white; border: 1px solid #dbe2e9; border-radius: 16px;
+    padding: clamp(12px, 2vw, 22px); box-shadow: 0 2px 3px #1622360a; }
+  .video { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;
+    background: #192331; color: #e5edf5; display: grid; place-items: center; }
+  .video img { width: 100%; height: 100%; object-fit: contain; }
+  .overlay { position: absolute; left: 12px; padding: 4px 10px; border-radius: 6px;
+    font-size: 14px; font-weight: 700; background: #111925e8; }
+  #live { top: 12px; background: #9c1c23; }
+  #fps { bottom: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card { background: #ecf1f6; border: 1px solid #e3e9ef; border-radius: 12px;
+    padding: 14px 9px; text-align: center; }
+  .card strong { display: block; margin-top: 5px; font-size: clamp(17px, 2vw, 25px); }
+  .card.danger { background: #ffe3e2; border-color: #ffd2d1; color: #a21c21; }
+  .card.good { background: #e4f6e9; border-color: #d3ecda; color: #14643a; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { display: flex; align-items: baseline; gap: 12px; padding: 8px 0;
+    border-bottom: 1px solid #e4e9ef; }
+  li:last-child { border-bottom: 0; }
+  .count { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dot { display: inline-block; width: .7em; height: .7em; margin-right: .55em;
+    border-radius: 50%; background: currentColor; }
+  .green, .good { color: #14643a; }
+  .red, .danger { color: #a21c21; }
+  time, .empty, .file { color: #526174; }
+  time { font-variant-numeric: tabular-nums; }
+  .file { display: block; font-size: 12px; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>👷 작업장 안전 모니터링 시스템</h1>
+  <div id="health" class="health" role="status">장치 연결 확인 중</div>
+</header>
+<main>
+  <section aria-labelledby="video-heading">
+    <h2 id="video-heading">실시간 영상 (YOLO)</h2>
+    <div class="video">
+      <p id="placeholder">카메라 영상 대기 중</p>
+      <img id="video" alt="안전모 착용 여부를 표시한 작업장 실시간 영상" hidden>
+      <span class="overlay" id="live" hidden>● LIVE</span>
+      <span class="overlay" id="fps" hidden></span>
+    </div>
+  </section>
+  <aside aria-label="작업장 감지 현황">
+    <section aria-labelledby="status-heading">
+      <h2 id="status-heading">현재 상태</h2>
+      <div class="cards">
+        <div class="card" id="gas">가스 감지<strong role="status">확인 중</strong></div>
+        <div class="card" id="helmet">안전모 착용<strong role="status">확인 중</strong></div>
+      </div>
+    </section>
+    <section id="access-section" aria-labelledby="access-heading" hidden>
+      <h2 id="access-heading">출입 제어</h2>
+      <div class="cards">
+        <div class="card" id="door">문 제어<strong role="status">확인 중</strong></div>
+        <div class="card" id="pending">안전모 확인 대기<strong role="status">—</strong></div>
+      </div>
+      <p id="nfc-status" class="empty" hidden>NFC 연결 확인 필요 · 키패드 사용 가능</p>
+    </section>
+    <section aria-labelledby="detections-heading">
+      <h2 id="detections-heading">감지 정보 (YOLO)</h2>
+      <ul>
+        <li><span><i class="dot green" aria-hidden="true"></i>helmet (안전모 착용)</span><b class="count" id="worn">—</b></li>
+        <li><span><i class="dot red" aria-hidden="true"></i>no_helmet (안전모 미착용)</span><b class="count" id="missing">—</b></li>
+      </ul>
+    </section>
+    <section aria-labelledby="events-heading">
+      <h2 id="events-heading">최근 이벤트</h2>
+      <ul id="events"><li class="empty">아직 감지 이벤트가 없습니다.</li></ul>
+    </section>
+  </aside>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const video = byId('video');
+  let streaming = false;
+  let eventKey = '';
+
+  function setText(node, value) {
+    if (node.textContent !== value) node.textContent = value;
+  }
+
+  function card(id, label, tone = '') {
+    const node = byId(id);
+    node.className = 'card ' + tone;
+    setText(node.querySelector('strong'), label);
+  }
+
+  function showVideo(active, fps) {
+    if (active && !streaming) video.src = '/camera.mjpg?' + Date.now();
+    if (!active && streaming) video.removeAttribute('src');
+    streaming = active;
+    video.hidden = byId('live').hidden = !active;
+    byId('placeholder').hidden = active;
+    byId('fps').hidden = !active || fps == null;
+    if (fps != null) setText(byId('fps'), 'FPS: ' + fps.toFixed(1));
+  }
+
+  video.addEventListener('error', () => showVideo(false));
+
+  function renderEvents(events) {
+    const key = JSON.stringify(events);
+    if (key === eventKey) return;
+    eventKey = key;
+    const list = byId('events');
+    if (!events.length) {
+      const item = document.createElement('li');
+      item.className = 'empty';
+      item.textContent = '아직 감지 이벤트가 없습니다.';
+      list.replaceChildren(item);
+      return;
+    }
+    list.replaceChildren(...events.map(event => {
+      const row = document.createElement('li');
+      const time = document.createElement('time');
+      const message = document.createElement('span');
+      time.textContent = event.time;
+      message.className = event.tone;
+      message.textContent = event.message;
+      if (event.filename) {
+        const file = document.createElement('small');
+        file.className = 'file';
+        file.textContent = event.filename;
+        message.append(file);
+      }
+      row.append(time, message);
+      return row;
+    }));
+  }
+
+  async function refresh() {
+    try {
+      const response = await fetch('/api/status', {signal: AbortSignal.timeout(2500)});
+      if (!response.ok) throw new Error('status unavailable');
+      const state = await response.json();
+      const access = state.access;
+      const ready = state.camera && (state.gas_enabled === false || state.gas !== null) &&
+        (!access || (access.door_open != null && access.nfc !== false));
+      byId('health').className = ready ? 'health good' : 'health';
+      setText(byId('health'), ready ? '● 실시간 모니터링 중' : '○ 장치 연결 확인 필요');
+      const gas = state.gas_enabled === false ? ['시연에서 제외'] : state.gas === true
+        ? ['가스 감지!', 'danger'] : state.gas === false ? ['정상', 'good'] : ['상태 확인 불가'];
+      card('gas', ...gas);
+      const helmet = !state.camera ? ['상태 확인 불가'] : state.missing > 0
+        ? ['미착용자 감지', 'danger'] : state.worn > 0 ? ['착용', 'good'] : ['감지 대상 없음'];
+      card('helmet', ...helmet);
+      byId('access-section').hidden = access == null;
+      if (access) {
+        card('door', access.door_open == null ? '연결 확인 필요' :
+          access.door_open ? '열림 지시' : '닫힘 지시', access.door_open ? 'good' : '');
+        card('pending', access.door_open == null ? '—' : access.pending + '건');
+        byId('nfc-status').hidden = access.nfc !== false;
+      }
+      setText(byId('worn'), state.camera ? state.worn + '명' : '—');
+      setText(byId('missing'), state.camera ? state.missing + '명' : '—');
+      showVideo(state.camera, state.fps);
+      renderEvents(state.events);
+    } catch {
+      byId('health').className = 'health';
+      setText(byId('health'), '○ 서버 연결 끊김');
+      card('gas', '상태 확인 불가');
+      card('helmet', '상태 확인 불가');
+      card('door', '상태 확인 불가');
+      card('pending', '—');
+      byId('nfc-status').hidden = true;
+      setText(byId('worn'), '—');
+      setText(byId('missing'), '—');
+      showVideo(false);
+    } finally {
+      setTimeout(refresh, 750);
+    }
+  }
+  refresh();
+</script>
+</body>
+</html>
