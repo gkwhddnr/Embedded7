@@ -134,9 +134,7 @@ sudo uhubctl
 **light_sensor --scan**에서 조도 센서를 가렸을 때 값이 바뀌는 채널과 변화 방향을 확인한 뒤 종료합니다. Pi 5의 램프 제어에는 **uhubctl 2.6.0 이상**을 준비하고, 출력에서 실제 허브 번호를 확인합니다. USB 전원 제어 범위에 저장장치나 네트워크 어댑터가 포함되면 함께 전원이 끊길 수 있으므로 제어 대상은 램프로 구성합니다. 아래 옵션은 **채널 0, 가리면 값이 증가하는 센서, USB 허브 2·4**를 확인한 환경의 예시입니다. 두 기준은 lux가 아닌 **0~255 ADC 원시값**입니다. [P2 조도·USB 설정](스마트%20건설현장%20안전관리/P2/LAMP_SETUP.md)
 
 ~~~sh
-sudo python3 gas_status_server.py --port 8002 \
-  --light-channel 0 --dark-direction high \
-  --lamp-on 180 --lamp-off 140 --usb-hubs 2,4
+sudo python3 gas_status_server.py —light-channel 0 —dark-direction high —lamp-on 220 —lamp-off 216
 ~~~
 
 가스만 확인할 때는 **--no-lamp**를 사용합니다. 이때도 정지 버튼 리더는 실행됩니다. P2는 기본 설정에서 GPIO22 버튼을 사용하며, 버튼을 눌러 종료하면 가스 감시와 HTTP 서버도 함께 중단됩니다.
