@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="660" viewBox="0 0 1160 660" role="img" aria-labelledby="title description">
+  <title id="title">스마트 건설현장 안전관리 시스템 구성도</title>
+  <desc id="description">P1이 카메라 추론, 출입 제어, 대시보드를 담당하고 P2가 가스 감시와 조명을 담당한다. P1은 P2의 가스 상태를 HTTP로 조회한다. 관리 브라우저는 P1에서 MJPEG 영상과 JSON 상태를 받는다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#355f9f"/>
+    </marker>
+    <style>
+      text { font-family: 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; fill: #17263b; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .caption { font-size: 15px; fill: #435670; }
+      .label { font-size: 21px; font-weight: 700; }
+      .body { font-size: 16px; fill: #435670; }
+      .net { font-size: 15px; font-weight: 700; fill: #26558e; }
+      .port { font-size: 14px; fill: #435670; }
+      .edge { stroke: #355f9f; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1160" height="660" rx="18" fill="#ffffff" stroke="#d9e2ee"/>
+  <rect x="41" y="34" width="32" height="5" fill="#e76e30"/>
+  <text x="40" y="79" class="heading">두 대의 Raspberry Pi로 구성한 현장 안전관리</text>
+  <text x="42" y="108" class="caption">장치 연결, 보드 간 통신, 관리자 화면에 전달되는 데이터</text>
+
+  <rect x="41" y="137" width="451" height="346" rx="15" fill="#edf3fc"/>
+  <rect x="668" y="137" width="451" height="346" rx="15" fill="#fff1e8"/>
+  <rect x="61" y="157" width="411" height="72" rx="8" fill="#234772"/>
+  <rect x="688" y="157" width="411" height="72" rx="8" fill="#8a3d23"/>
+  <text x="80" y="187" style="fill:#fff;font-size:22px;font-weight:700">P1  |  출입·영상·대시보드</text>
+  <text x="80" y="211" style="fill:#e8f1ff;font-size:15px">카메라 추론, 출입 제어, 웹 서버</text>
+  <text x="707" y="187" style="fill:#fff;font-size:22px;font-weight:700">P2  |  환경 센서·현장 출력</text>
+  <text x="707" y="211" style="fill:#ffece4;font-size:15px">가스 감시, 조도 판단, 정지 버튼</text>
+
+  <text x="79" y="262" class="label">입력</text>
+  <text x="79" y="293" class="body">카메라 · CSI (제안 구성)</text>
+  <text x="79" y="319" class="body">키패드 · GPIO / NFC · libnfc 접근</text>
+  <line x1="79" y1="342" x2="453" y2="342" stroke="#c7d7eb"/>
+  <text x="79" y="375" class="label">출력</text>
+  <text x="79" y="406" class="body">서보·RGB LED · GPIO</text>
+  <text x="79" y="432" class="body">OLED · I²C / 스피커 · ALSA</text>
+
+  <text x="706" y="262" class="label">입력</text>
+  <text x="706" y="293" class="body">가스 센서·정지 버튼 · GPIO</text>
+  <text x="706" y="319" class="body">조도 센서·PCF8591 ADC · I²C</text>
+  <line x1="706" y1="342" x2="1080" y2="342" stroke="#ecd1c3"/>
+  <text x="706" y="375" class="label">출력</text>
+  <text x="706" y="406" class="body">부저 · GPIO PWM</text>
+  <text x="706" y="432" class="body">램프 · USB 허브 전원</text>
+
+  <text x="580" y="263" text-anchor="middle" class="net">상태 조회</text>
+  <path d="M491 281 H663" class="edge"/>
+  <text x="580" y="308" text-anchor="middle" class="port">HTTP GET /gas</text>
+  <path d="M667 360 H497" class="edge"/>
+  <text x="580" y="389" text-anchor="middle" class="net">가스 상태 JSON</text>
+
+  <path d="M266 483 V542" class="edge"/>
+  <text x="285" y="518" class="net">HTTP · MJPEG 영상 + JSON 상태</text>
+  <rect x="41" y="548" width="451" height="76" rx="10" fill="#f5f7fa" stroke="#c7d7eb"/>
+  <text x="62" y="579" class="label">관리자 브라우저</text>
+  <text x="63" y="604" class="body">실시간 영상, 장치 상태, 최근 이벤트</text>
+</svg>
