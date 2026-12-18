@@ -318,6 +318,20 @@ curl -fsS "http://$P2_IP:8002/gas"
 가스 센서의 경보 신호가 들어오면 P2가 부저를 울립니다. P1은 P2에서 받은 가스 상태를 관리자 화면에 표시합니다. 조도 센서를 가려 주변을 어둡게 하면 전방 램프가 켜지고, 센서를 다시 밝히면 꺼집니다.
 
 ![왼쪽 밝은 환경에서는 꺼지고 오른쪽 어두운 환경에서는 켜진 안전모 조명](docs/lamp.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/helmet_off.jpg" width="100%" alt="램프 OFF">
+      <br>
+      밝은 환경 · 램프 OFF
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/helmet_on.jpg" width="100%" alt="램프 ON">
+      <br>
+      어두운 환경 · 램프 ON
+    </td>
+  </tr>
+</table>
 
 *그림 7. 밝은 환경과 어두운 환경에서의 안전모 전방 조명. 실험 설정에서 조도 센서의 ADC 값이 220 이상이면 켜지고 216 이하이면 꺼집니다. 두 기준 사이에서는 직전 상태를 유지합니다.*
 
