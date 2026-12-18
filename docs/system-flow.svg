@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<title>스마트 건설현장 안전관리 시스템</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#54708a"/></marker></defs>
+<rect width="1600" height="900" fill="white"/>
+<g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<rect x="54" y="42" width="9" height="85" rx="3" fill="#1856ac"/>
+<text x="86" y="79" text-anchor="start" font-size="44" fill="#152d45" font-weight="700">스마트 건설현장 안전관리 시스템</text>
+<text x="87" y="124" text-anchor="start" font-size="23" fill="#486078" font-weight="400">P1은 출입과 영상을 관리하고, P2는 센서 입력에 따라 현장 장치를 제어합니다.</text>
+<rect x="54" y="170" width="614" height="67" rx="9" fill="#1856ac"/>
+<text x="77" y="213" text-anchor="start" font-size="28" fill="#fff" font-weight="700">P1   출입·영상 관리</text>
+<text x="646" y="212" text-anchor="end" font-size="19" fill="#fff" font-weight="400">monitor_server.py</text>
+<rect x="932" y="170" width="614" height="67" rx="9" fill="#007967"/>
+<text x="955" y="213" text-anchor="start" font-size="28" fill="#fff" font-weight="700">P2   환경 감시</text>
+<text x="1524" y="212" text-anchor="end" font-size="19" fill="#fff" font-weight="400">gas_status_server.py</text>
+<rect x="54" y="259" width="258" height="98" rx="12" fill="#f1f5fa"/>
+<text x="183" y="303" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">NFC · 키패드</text>
+<text x="183" y="336" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">출입 인증</text>
+<path d="M316 308L361 308" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="366" y="259" width="302" height="98" rx="12" fill="#eaf2ff"/>
+<text x="517" y="303" text-anchor="middle" font-size="26" fill="#1856ac" font-weight="700">서보모터 · OLED</text>
+<text x="517" y="336" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">인증 성공 시 문 개방</text>
+<rect x="54" y="381" width="258" height="98" rx="12" fill="#f1f5fa"/>
+<text x="183" y="425" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">카메라 · YOLO</text>
+<text x="183" y="458" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">안전모 착용 여부</text>
+<path d="M316 430L361 430" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="366" y="381" width="302" height="98" rx="12" fill="#eaf2ff"/>
+<text x="517" y="425" text-anchor="middle" font-size="26" fill="#1856ac" font-weight="700">LED · 음성 경고</text>
+<text x="517" y="458" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">영상과 미착용 사진 기록</text>
+<rect x="932" y="259" width="258" height="98" rx="12" fill="#f1f5fa"/>
+<text x="1061" y="303" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">조도 센서</text>
+<text x="1061" y="336" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">I²C로 밝기 읽기</text>
+<path d="M1194 308L1239 308" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="1244" y="259" width="302" height="98" rx="12" fill="#e4f6f1"/>
+<text x="1395" y="303" text-anchor="middle" font-size="26" fill="#007967" font-weight="700">USB 램프</text>
+<text x="1395" y="336" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">어두우면 켜고 밝으면 끔</text>
+<rect x="932" y="381" width="258" height="98" rx="12" fill="#f1f5fa"/>
+<text x="1061" y="425" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">정지 버튼</text>
+<text x="1061" y="458" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">GPIO 입력</text>
+<path d="M1194 430L1239 430" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="1244" y="381" width="302" height="98" rx="12" fill="#e4f6f1"/>
+<text x="1395" y="425" text-anchor="middle" font-size="26" fill="#007967" font-weight="700">P2 서비스 종료</text>
+<text x="1395" y="458" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">USB 전원 복구 시도</text>
+<rect x="54" y="526" width="614" height="106" rx="12" fill="#eaf2ff"/>
+<text x="361" y="574" text-anchor="middle" font-size="26" fill="#1856ac" font-weight="700">P1 통합 상태</text>
+<text x="361" y="607" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">출입 이력  /  탐지 영상과 인원  /  가스 상태</text>
+<path d="M668 308 H692 V497 H537 V521" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M354 479L354 521" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="932" y="526" width="276" height="106" rx="12" fill="#e4f6f1"/>
+<text x="1070" y="574" text-anchor="middle" font-size="26" fill="#007967" font-weight="700">가스 상태 서버</text>
+<text x="1070" y="607" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">최신 값과 측정 시각</text>
+<rect x="1263" y="526" width="283" height="106" rx="12" fill="#f1f5fa"/>
+<text x="1404.5" y="574" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">가스 센서</text>
+<text x="1404.5" y="607" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">0.5초마다 입력 확인</text>
+<path d="M1260 579L1214 579" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M676 553L925 553" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="800" y="541" text-anchor="middle" font-size="20" fill="#1856ac" font-weight="700">GET /gas  ·  8002</text>
+<path d="M925 602L676 602" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="800" y="591" text-anchor="middle" font-size="20" fill="#007967" font-weight="700">JSON 응답</text>
+<path d="M1405 632L1405 690" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="1263" y="696" width="283" height="95" rx="12" fill="#ffede6"/>
+<text x="1404.5" y="738.5" text-anchor="middle" font-size="26" fill="#ae3a27" font-weight="700">현장 부저</text>
+<text x="1404.5" y="771.5" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">가스 감지 시 작동</text>
+<path d="M360 632L360 690" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="54" y="696" width="614" height="95" rx="12" fill="#152d45"/>
+<text x="361" y="738.5" text-anchor="middle" font-size="26" fill="#fff" font-weight="700">관리자 브라우저</text>
+<text x="361" y="771.5" text-anchor="middle" font-size="20" fill="#fff" font-weight="400">실시간 영상  /  장치 상태  /  최근 이벤트</text>
+<text x="383" y="672" text-anchor="start" font-size="19" fill="#1856ac" font-weight="700">HTTP  ·  8000</text>
+<text x="740" y="718" text-anchor="start" font-size="24" fill="#007967" font-weight="700">P2가 현장에서 직접 경고합니다.</text>
+<text x="740" y="758" text-anchor="start" font-size="21" fill="#486078" font-weight="400">P1은 가스 상태만 주기적으로 조회합니다.</text>
+<rect x="54" y="817" width="1492" height="2" rx="12" fill="#d5e0eb"/>
+<text x="55" y="860" text-anchor="start" font-size="21" fill="#486078" font-weight="400">두 보드는 Wi-Fi로 연결됩니다. P1은 웹 화면에 MJPEG 영상과 JSON 상태를 제공합니다.</text>
+<text x="1545" y="860" text-anchor="end" font-size="20" fill="#1856ac" font-weight="700">01 / 03</text>
+</g>
+</svg>

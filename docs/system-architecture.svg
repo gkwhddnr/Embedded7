@@ -31,12 +31,12 @@
   <text x="707" y="211" style="fill:#ffece4;font-size:15px">가스 감시, 조도 판단, 정지 버튼</text>
 
   <text x="79" y="262" class="label">입력</text>
-  <text x="79" y="293" class="body">카메라 · CSI (제안 구성)</text>
-  <text x="79" y="319" class="body">키패드 · GPIO / NFC · libnfc 접근</text>
+  <text x="79" y="293" class="body">카메라 · CSI</text>
+  <text x="79" y="319" class="body">키패드 · GPIO / NFC · SPI</text>
   <line x1="79" y1="342" x2="453" y2="342" stroke="#c7d7eb"/>
   <text x="79" y="375" class="label">출력</text>
   <text x="79" y="406" class="body">서보·RGB LED · GPIO</text>
-  <text x="79" y="432" class="body">OLED · I²C / 스피커 · ALSA</text>
+  <text x="79" y="432" class="body">OLED · I²C / 스피커 · USB</text>
 
   <text x="706" y="262" class="label">입력</text>
   <text x="706" y="293" class="body">가스 센서·정지 버튼 · GPIO</text>

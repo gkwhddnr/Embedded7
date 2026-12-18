@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<title>P2  |  가스 경고와 조명 제어</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#54708a"/></marker></defs>
+<rect width="1600" height="900" fill="white"/>
+<g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<rect x="54" y="42" width="9" height="85" rx="3" fill="#007967"/>
+<text x="86" y="79" text-anchor="start" font-size="44" fill="#152d45" font-weight="700">P2  |  가스 경고와 조명 제어</text>
+<text x="87" y="124" text-anchor="start" font-size="23" fill="#486078" font-weight="400">센서 출력은 P2에서 직접 제어합니다. 가스 상태는 P1이 요청할 때 HTTP로 전달합니다.</text>
+<rect x="54" y="162" width="1492" height="67" rx="9" fill="#007967"/>
+<text x="77" y="205" text-anchor="start" font-size="28" fill="#fff" font-weight="700">가스 감시와 현장 경고</text>
+<text x="1524" y="204" text-anchor="end" font-size="19" fill="#fff" font-weight="400">gas_buzzer.c   →   gas_monitor.py   →   gas_status_server.py</text>
+<rect x="54" y="255" width="276" height="103" rx="12" fill="#f1f5fa"/>
+<text x="192" y="301.5" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">가스 센서</text>
+<text x="192" y="334.5" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">GPIO17 · 0.5초 간격</text>
+<path d="M333 306L385 306" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="390" y="255" width="306" height="103" rx="12" fill="#e4f6f1"/>
+<text x="543" y="301.5" text-anchor="middle" font-size="26" fill="#007967" font-weight="700">가스 감지 여부</text>
+<text x="543" y="334.5" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">ALARM / NORMAL</text>
+<path d="M696 306 H737 V276 H782" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M737 306 V384 H782" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="787" y="239" width="317" height="76" rx="12" fill="#ffede6"/>
+<text x="945.5" y="272" text-anchor="middle" font-size="26" fill="#ae3a27" font-weight="700">부저 제어</text>
+<text x="945.5" y="305" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">감지 시 켜고 정상 시 끔</text>
+<rect x="787" y="346" width="317" height="76" rx="12" fill="#e4f6f1"/>
+<text x="945.5" y="379" text-anchor="middle" font-size="26" fill="#007967" font-weight="700">가스 상태 갱신</text>
+<text x="945.5" y="412" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">Lock으로 값과 시각 보호</text>
+<path d="M1108 384L1157 384" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="1162" y="346" width="384" height="76" rx="12" fill="#eaf2ff"/>
+<text x="1354" y="379" text-anchor="middle" font-size="26" fill="#1856ac" font-weight="700">P1 조회에 응답</text>
+<text x="1354" y="412" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">정상·감지 또는 확인 불가</text>
+<text x="1354" y="267" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">유효한 샘플이 없거나</text>
+<text x="1354" y="299" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">2초가 지나면 HTTP 503</text>
+<rect x="54" y="458" width="1492" height="67" rx="9" fill="#007967"/>
+<text x="77" y="501" text-anchor="start" font-size="28" fill="#fff" font-weight="700">자동 조명과 정지 버튼</text>
+<text x="1524" y="500" text-anchor="end" font-size="19" fill="#fff" font-weight="400">light_lamp.py   /   stop_button.py</text>
+<rect x="54" y="549" width="276" height="92" rx="12" fill="#f1f5fa"/>
+<text x="192" y="590" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">조도 센서</text>
+<text x="192" y="623" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">I²C · 0.1초 간격</text>
+<path d="M333 595L384 595" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="390" y="549" width="306" height="92" rx="12" fill="#e4f6f1"/>
+<text x="543" y="590" text-anchor="middle" font-size="26" fill="#007967" font-weight="700">밝기 판정</text>
+<text x="543" y="623" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">켜짐·꺼짐 기준 분리</text>
+<path d="M700 595L782 595" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="787" y="549" width="317" height="92" rx="12" fill="#e4f6f1"/>
+<text x="945.5" y="590" text-anchor="middle" font-size="26" fill="#007967" font-weight="700">판정 상태 1초 유지</text>
+<text x="945.5" y="623" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">경계 구간은 이전 상태 유지</text>
+<path d="M1109 595L1158 595" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="1162" y="549" width="384" height="92" rx="12" fill="#e4f6f1"/>
+<text x="1354" y="590" text-anchor="middle" font-size="26" fill="#007967" font-weight="700">USB 램프</text>
+<text x="1354" y="623" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">어두우면 켜고 밝으면 끔</text>
+<rect x="54" y="692" width="276" height="96" rx="12" fill="#f1f5fa"/>
+<text x="192" y="735" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">정지 버튼</text>
+<text x="192" y="768" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">GPIO22 · 약 0.1초</text>
+<path d="M333 740L384 740" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="390" y="692" width="306" height="96" rx="12" fill="#f1f5fa"/>
+<text x="543" y="735" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">버튼 입력 확인</text>
+<text x="543" y="768" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">stop_button.c → Python</text>
+<path d="M700 740L782 740" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="787" y="692" width="317" height="96" rx="12" fill="#ffede6"/>
+<text x="945.5" y="735" text-anchor="middle" font-size="26" fill="#ae3a27" font-weight="700">P2 서비스 종료</text>
+<text x="945.5" y="768" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">가스·조명·HTTP 중단</text>
+<path d="M1109 740L1158 740" fill="none" stroke="#54708a" stroke-width="3" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="1162" y="692" width="384" height="96" rx="12" fill="#f1f5fa"/>
+<text x="1354" y="735" text-anchor="middle" font-size="26" fill="#152d45" font-weight="700">USB 전원 복구 시도</text>
+<text x="1354" y="768" text-anchor="middle" font-size="20" fill="#486078" font-weight="400">라즈베리파이 전원 유지</text>
+<rect x="54" y="817" width="1492" height="2" rx="12" fill="#d5e0eb"/>
+<text x="55" y="860" text-anchor="start" font-size="21" fill="#486078" font-weight="400">가스·조명·버튼은 별도 스레드에서 동작합니다. 조명 제어가 실패해도 가스 감시는 계속됩니다.</text>
+<text x="1545" y="860" text-anchor="end" font-size="20" fill="#007967" font-weight="700">03 / 03</text>
+</g>
+</svg>
